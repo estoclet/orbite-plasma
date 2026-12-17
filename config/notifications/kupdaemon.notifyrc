@@ -1,0 +1,7 @@
+[Event/BackupFailed]
+Action=Popup|Sound
+Sound=outcome-failure
+
+[Event/BackupSucceeded]
+Action=Popup|Sound
+Sound=outcome-success

@@ -1,0 +1,3 @@
+[Event/alarm]
+Action=Popup|Sound
+Sound=alarm-clock-elapsed

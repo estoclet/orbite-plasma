@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "orbite.lock",
+        "Name": "Orbite • Lock screen",
+        "Name[fr]": "Orbite • Veille",
+        "Description": "Orbite lock screen background with a large clock",
+        "Description[fr]": "Arrière-plan Orbite de l'écran de verrouillage, avec une grande horloge",
+        "Icon": "preferences-desktop-wallpaper",
+        "Authors": [{ "Name": "Éric" }],
+        "Version": "1.1",
+        "License": "GPL-3.0-or-later"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

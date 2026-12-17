@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reproduire l'environnement Orbite sur KDE Plasma</title>
+<style>
+:root{--violet:#D49EFF;--fond:#1D162C;--encre:#1b1724;--gris:#6b6478}
+*{box-sizing:border-box}
+body{font:16px/1.6 "Noto Sans","Ubuntu Sans",system-ui,sans-serif;color:var(--encre);max-width:920px;margin:0 auto;padding:2.5rem 1.5rem 5rem;background:#fbf9fe}
+header{background:linear-gradient(135deg,#100C1B,#2B1D41);color:#F6EFFF;border-radius:14px;padding:2rem 2.2rem;margin-bottom:2rem}
+header h1{margin:0 0 .4rem;font-weight:300;font-size:2.1rem;letter-spacing:.02em}
+header p{margin:.2rem 0;color:#d9cdea}
+h2{margin-top:2.8rem;padding-bottom:.3rem;border-bottom:2px solid var(--violet);font-weight:600}
+h3{margin-top:1.8rem;color:#4b2a73}
+nav{background:#fff;border:1px solid #e4dcef;border-radius:10px;padding:1rem 1.4rem}
+nav ol{margin:.3rem 0;columns:2}
+.chemin{display:inline-block;background:#efe7fb;color:#3c2160;border-radius:6px;padding:.05rem .5rem;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:#fff;font-size:.93rem}
+th,td{border:1px solid #e4dcef;padding:.45rem .6rem;text-align:left;vertical-align:top}
+thead th{background:#f3edfb}
+tbody th{font-weight:600;width:32%}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em;background:#f3edfb;padding:.05rem .3rem;border-radius:4px}
+small{color:var(--gris)}
+.sw{display:inline-block;width:1.05em;height:1.05em;border-radius:4px;border:1px solid #0003;vertical-align:-.18em;margin-right:.35rem}
+.note{border-left:4px solid var(--violet);background:#fff;padding:.7rem 1rem;margin:1rem 0;border-radius:0 8px 8px 0}
+.limite{border-left-color:#F67400}
+ol li,ul li{margin:.25rem 0}
+@media print{body{background:#fff;padding:0}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sw{print-color-adjust:exact;-webkit-print-color-adjust:exact}h2{break-after:avoid}table{break-inside:avoid}}
+</style></head><body>
+
+<header>
+<h1>Reproduire l'environnement « Orbite »</h1>
+<p>Un bureau KDE Plasma 6 sombre aux accents violets, avec des fenêtres animées et deux panneaux flottants.</p>
+<p><small style="color:#b7aac9">Tutoriel pas à pas. Tout se fait dans les réglages de KDE Plasma, sans ligne de commande. Testé sur Kubuntu avec Plasma 6.7.</small></p>
+</header>
+
+<nav><strong>Sommaire</strong><ol>
+<li><a href="#installer">Ressources à installer</a></li>
+<li><a href="#couleurs">Couleurs</a></li>
+<li><a href="#styles">Styles et icônes</a></li>
+<li><a href="#fenetres">Décorations de fenêtres</a></li>
+<li><a href="#effets">Effets et animations</a></li>
+<li><a href="#panneaux">Panneaux</a></li>
+<li><a href="#fond">Fond d'écran et verrouillage</a></li>
+<li><a href="#demarrage">Connexion et démarrage</a></li>
+<li><a href="#sons">Sons</a></li>
+<li><a href="#terminal">Terminal Konsole</a></li>
+<li><a href="#limites">Ce que les réglages ne permettent pas</a></li>
+</ol></nav>
+
+<div class="note">Les chemins de menu sont donnés ainsi : <span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Couleurs</span>. Selon la version de Plasma, un intitulé peut légèrement varier. Pensez à cliquer sur <strong>Appliquer</strong> à chaque étape.</div>
+
+<h2 id="installer">1. Ressources à installer</h2>
+<p>Ces éléments ne sont pas fournis par défaut. On les installe une fois depuis le bouton <strong>« Obtenir des nouveautés… »</strong> du module concerné, ou depuis <strong>Discover</strong> :</p>
+<table><thead><tr><th>Élément</th><th>Où l'obtenir</th></tr></thead><tbody>
+<tr><th>Icônes <em>Candy Icons</em></th><td><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Icônes</span> › <em>Obtenir des nouveautés…</em>, chercher « Candy Icons »</td></tr>
+<tr><th>Pointeur <em>Bibata Modern Ice</em></th><td><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Pointeurs</span> › bouton d'obtention de nouveaux pointeurs, chercher « Bibata Modern Ice »</td></tr>
+<tr><th>Effet <em>Burn My Windows</em>, variante <em>Fire</em> (fenêtres qui brûlent à l'ouverture et à la fermeture)</th><td><span class="chemin">Paramètres du système › Gestion des fenêtres › Effets de bureau</span> › <em>Obtenir des nouveautés…</em>, chercher « Burn My Windows ». À défaut, le projet est sur github.com/Schneegans/Burn-My-Windows (dossier <code>kwin</code>).</td></tr>
+<tr><th>Police <em>IBM Plex Mono</em> (terminal, horloge)</th><td>Discover, chercher « IBM Plex » (paquet <code>fonts-ibm-plex</code>)</td></tr>
+</tbody></table>
+
+<h2 id="couleurs">2. Couleurs : le jeu « Orbite »</h2>
+<ol>
+<li>Ouvrir <span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Couleurs</span>.</li>
+<li>Survoler <strong>Brise sombre</strong>, cliquer sur l'icône de modification (crayon), puis enregistrer une copie nommée <strong>Orbite</strong> (<em>Enregistrer sous</em>).</li>
+<li>Dans l'onglet <strong>Couleurs</strong> de l'éditeur, choisir chaque ensemble dans la liste <strong>Palette de couleurs</strong> et saisir les valeurs ci-dessous. Un clic sur une couleur ouvre un sélecteur qui accepte le code hexadécimal.</li>
+</ol>
+<table><thead><tr><th>Ensemble</th><th>Arrière-plan normal</th><th>Arrière-plan alterné</th><th>Texte normal</th><th>Texte inactif</th></tr></thead>
+<tbody><tr><th>Fenêtre</th><td><span class="sw" style="background:#1D162C"></span><code>#1D162C</code> <small>(29,22,44)</small></td><td><span class="sw" style="background:#2A1F3B"></span><code>#2A1F3B</code> <small>(42,31,59)</small></td><td><span class="sw" style="background:#F6EFFF"></span><code>#F6EFFF</code> <small>(246,239,255)</small></td><td><span class="sw" style="background:#B7AAC9"></span><code>#B7AAC9</code> <small>(183,170,201)</small></td></tr><tr><th>Vue (contenu, listes, champs)</th><td><span class="sw" style="background:#100C1B"></span><code>#100C1B</code> <small>(16,12,27)</small></td><td><span class="sw" style="background:#1A1328"></span><code>#1A1328</code> <small>(26,19,40)</small></td><td><span class="sw" style="background:#F6EFFF"></span><code>#F6EFFF</code> <small>(246,239,255)</small></td><td><span class="sw" style="background:#B7AAC9"></span><code>#B7AAC9</code> <small>(183,170,201)</small></td></tr><tr><th>Bouton</th><td><span class="sw" style="background:#2A1F3B"></span><code>#2A1F3B</code> <small>(42,31,59)</small></td><td><span class="sw" style="background:#452B63"></span><code>#452B63</code> <small>(69,43,99)</small></td><td><span class="sw" style="background:#F6EFFF"></span><code>#F6EFFF</code> <small>(246,239,255)</small></td><td><span class="sw" style="background:#B7AAC9"></span><code>#B7AAC9</code> <small>(183,170,201)</small></td></tr><tr><th>Sélection</th><td><span class="sw" style="background:#D49EFF"></span><code>#D49EFF</code> <small>(212,158,255)</small></td><td><span class="sw" style="background:#452B63"></span><code>#452B63</code> <small>(69,43,99)</small></td><td><span class="sw" style="background:#160A25"></span><code>#160A25</code> <small>(22,10,37)</small></td><td><span class="sw" style="background:#B7AAC9"></span><code>#B7AAC9</code> <small>(183,170,201)</small></td></tr><tr><th>En-tête</th><td><span class="sw" style="background:#2A1F3B"></span><code>#2A1F3B</code> <small>(42,31,59)</small></td><td><span class="sw" style="background:#1D162C"></span><code>#1D162C</code> <small>(29,22,44)</small></td><td><span class="sw" style="background:#F6EFFF"></span><code>#F6EFFF</code> <small>(246,239,255)</small></td><td><span class="sw" style="background:#B7AAC9"></span><code>#B7AAC9</code> <small>(183,170,201)</small></td></tr><tr><th>Infobulle</th><td><span class="sw" style="background:#2A1F3B"></span><code>#2A1F3B</code> <small>(42,31,59)</small></td><td><span class="sw" style="background:#1D162C"></span><code>#1D162C</code> <small>(29,22,44)</small></td><td><span class="sw" style="background:#F6EFFF"></span><code>#F6EFFF</code> <small>(246,239,255)</small></td><td><span class="sw" style="background:#B7AAC9"></span><code>#B7AAC9</code> <small>(183,170,201)</small></td></tr><tr><th>Complémentaire</th><td><span class="sw" style="background:#1D162C"></span><code>#1D162C</code> <small>(29,22,44)</small></td><td><span class="sw" style="background:#452B63"></span><code>#452B63</code> <small>(69,43,99)</small></td><td><span class="sw" style="background:#F6EFFF"></span><code>#F6EFFF</code> <small>(246,239,255)</small></td><td><span class="sw" style="background:#B7AAC9"></span><code>#B7AAC9</code> <small>(183,170,201)</small></td></tr></tbody></table>
+<p>Couleurs communes à tous les ensembles, à l'exception de « Sélection », dont les valeurs propres sont données juste après :</p>
+<table><tbody><tr><th>Texte actif</th><td><span class="sw" style="background:#D49EFF"></span><code>#D49EFF</code> <small>(212,158,255)</small></td></tr><tr><th>Lien</th><td><span class="sw" style="background:#B6AEFF"></span><code>#B6AEFF</code> <small>(182,174,255)</small></td></tr><tr><th>Lien visité</th><td><span class="sw" style="background:#FF94DC"></span><code>#FF94DC</code> <small>(255,148,220)</small></td></tr><tr><th>Négatif (erreur)</th><td><span class="sw" style="background:#FF7692"></span><code>#FF7692</code> <small>(255,118,146)</small></td></tr><tr><th>Neutre (avertissement)</th><td><span class="sw" style="background:#F67400"></span><code>#F67400</code> <small>(246,116,0)</small></td></tr><tr><th>Positif (succès)</th><td><span class="sw" style="background:#63E1C0"></span><code>#63E1C0</code> <small>(99,225,192)</small></td></tr><tr><th>Décoration : focus</th><td><span class="sw" style="background:#D49EFF"></span><code>#D49EFF</code> <small>(212,158,255)</small></td></tr><tr><th>Décoration : survol</th><td><span class="sw" style="background:#D49EFF"></span><code>#D49EFF</code> <small>(212,158,255)</small></td></tr></tbody></table>
+<p>Pour la palette <strong>Sélection</strong>, ces textes prennent les valeurs suivantes, choisies pour rester lisibles sur le fond mauve :</p>
+<table><tbody><tr><th>Texte actif</th><td><span class="sw" style="background:#F6EFFF"></span><code>#F6EFFF</code> <small>(246,239,255)</small></td></tr><tr><th>Lien</th><td><span class="sw" style="background:#FDBC4B"></span><code>#FDBC4B</code> <small>(253,188,75)</small></td></tr><tr><th>Lien visité</th><td><span class="sw" style="background:#FF94DC"></span><code>#FF94DC</code> <small>(255,148,220)</small></td></tr><tr><th>Négatif (erreur)</th><td><span class="sw" style="background:#B03745"></span><code>#B03745</code> <small>(176,55,69)</small></td></tr><tr><th>Neutre (avertissement)</th><td><span class="sw" style="background:#C65C00"></span><code>#C65C00</code> <small>(198,92,0)</small></td></tr><tr><th>Positif (succès)</th><td><span class="sw" style="background:#176839"></span><code>#176839</code> <small>(23,104,57)</small></td></tr></tbody></table>
+<p>Dans l'onglet <strong>Gestionnaire de fenêtres</strong> de l'éditeur :</p>
+<table><tbody><tr><th>Barre de titre active : fond</th><td><span class="sw" style="background:#2B1D41"></span><code>#2B1D41</code> <small>(43,29,65)</small></td></tr><tr><th>Barre de titre active : texte</th><td><span class="sw" style="background:#F6EFFF"></span><code>#F6EFFF</code> <small>(246,239,255)</small></td></tr><tr><th>Barre de titre inactive : fond</th><td><span class="sw" style="background:#1D162C"></span><code>#1D162C</code> <small>(29,22,44)</small></td></tr><tr><th>Barre de titre inactive : texte</th><td><span class="sw" style="background:#B7AAC9"></span><code>#B7AAC9</code> <small>(183,170,201)</small></td></tr></tbody></table>
+<p>Dans l'onglet <strong>Options</strong>, régler le <strong>Contraste</strong> sur <strong>4</strong>. Enregistrer, puis appliquer le jeu <strong>Orbite</strong>.</p>
+
+<h2 id="styles">3. Styles, icônes, pointeurs et polices</h2>
+<table><tbody>
+<tr><th>Thème global</th><td><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Thème global</span> : partir de <strong>Kubuntu</strong> ou <strong>Brise</strong>. Les réglages qui suivent remplacent ses choix.</td></tr>
+<tr><th>Style Plasma</th><td><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Style Plasma</span> : <strong>Brise</strong>. Il reprend automatiquement les couleurs Orbite.</td></tr>
+<tr><th>Style d'applications</th><td><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Style d&#x27;applications</span> : <strong>Brise</strong>. Puis <em>Configurer un style pour applications « GNOME / GTK »...</em> : thème <strong>Breeze</strong>, variante sombre.</td></tr>
+<tr><th>Icônes</th><td><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Icônes</span> : <strong>Candy Icons</strong></td></tr>
+<tr><th>Pointeurs</th><td><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Pointeurs</span> : <strong>Bibata Modern Ice</strong>, taille <strong>30</strong> (ou la taille proposée la plus proche)</td></tr>
+<tr><th>Polices</th><td><span class="chemin">Paramètres du système › Texte &amp; Polices › Polices</span> : valeurs par défaut (<strong>Noto Sans 10</strong>)</td></tr>
+<tr><th>Écran de lancement</th><td><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Écran de démarrage</span> : celui du thème global (Kubuntu)</td></tr>
+</tbody></table>
+
+<h2 id="fenetres">4. Décorations de fenêtres</h2>
+<ol>
+<li><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Décorations de fenêtres</span> : choisir <strong>Brise</strong>.</li>
+<li>En bas, <strong>Taille de la bordure de la fenêtre</strong> : <strong>Tiny</strong> (affiché « Petite » dans les réglages de Brise), au lieu de la taille par défaut du thème.</li>
+<li>Cliquer sur l'icône <strong>Modifier</strong> (crayon) de Brise :
+<ul>
+<li>Alignement du titre : <strong>Centré (sur toute la largeur)</strong></li>
+<li><strong>Dessiner le dégradé d'arrière plan de la barre de titre</strong> : coché</li>
+<li><strong>Dessiner le contour de fenêtre</strong> : coché ; coins arrondis activés</li>
+<li>Ombres : <strong>Taille des ombres</strong> <strong>Grande</strong>, <strong>Force des ombres</strong> <strong>86&nbsp;%</strong>, couleur <span class="sw" style="background:#511F74"></span><code>#511F74</code> <small>(81,31,116)</small></li>
+</ul></li>
+</ol>
+
+<h2 id="effets">5. Effets et animations</h2>
+<p>Dans <span class="chemin">Paramètres du système › Gestion des fenêtres › Effets de bureau</span>, cocher ou décocher les effets ci-dessous. Ils sont désignés par leur nom d'origine, suivi entre guillemets du libellé affiché par Plasma en français. L'icône <em>Configurer...</em> à droite d'un effet ouvre ses réglages.</p>
+<table><thead><tr><th>Effet</th><th>État et réglages</th></tr></thead><tbody>
+<tr><th>Wobbly Windows <small>« Fenêtres en gélatine »</small></th><td><strong>Activé</strong>. Mode avancé : rigidité <strong>18</strong>, résistance <strong>76</strong>, facteur de déplacement <strong>8</strong>. Ondulation au déplacement et au redimensionnement : cochées.</td></tr>
+<tr><th>Glide <small>« Glisser »</small></th><td><strong>Activé</strong>. Durée <strong>180&nbsp;ms</strong>. Ouverture : distance 14, opacité 0.28, rotation 1°. Fermeture : distance 12, opacité 0, rotation 1°.</td></tr>
+<tr><th>Burn My Windows : Fire</th><td><strong>Activé</strong>, dans la catégorie <em>Animation à l'ouverture et à la fermeture des fenêtres</em> (voir la section 1)</td></tr>
+<tr><th>Magic Lamp <small>« Lampe magique »</small></th><td><strong>Activé</strong>, pour la réduction des fenêtres. Durée <strong>285&nbsp;ms</strong>.</td></tr>
+<tr><th>Maximize <small>« Étirer »</small></th><td><strong>Activé</strong></td></tr>
+<tr><th>Cube</th><td><strong>Activé</strong>. Couleur d'arrière-plan <span class="sw" style="background:#130B23"></span><code>#130B23</code> <small>(19,11,35)</small>.</td></tr>
+<tr><th>Blur <small>« Flou »</small></th><td>Activé. Intensité du flou <strong>11</strong> (sur l'échelle de 1 à 15).</td></tr>
+<tr><th>Translucency <small>« Translucidité »</small></th><td><strong>Activé</strong>. Fenêtres pendant le déplacement ou le redimensionnement : <strong>90&nbsp;%</strong></td></tr>
+<tr><th>Scale <small>« Échelle »</small> et Squash <small>« Compresser »</small></th><td><strong>Désactivés</strong> : ils entreraient en conflit avec Glide et Magic Lamp.</td></tr>
+</tbody></table>
+<ul>
+<li><span class="chemin">Paramètres du système › Gestion des fenêtres › Sélecteur de tâches</span> › <em>Visualisation</em> : <strong>Cover Switch</strong> <small>« Commutateur de couvertures »</small>.</li>
+<li>Module des bords de l'écran (Screen Edges), dans <span class="chemin">Paramètres du système › Gestion des fenêtres</span> : affecter le <strong>coin inférieur gauche</strong> à l'effet <strong>Cube</strong>.</li>
+</ul>
+
+<h2 id="panneaux">6. Panneaux</h2>
+<p>L'environnement compte deux panneaux, tous deux réglés sur <strong>Flottant</strong>, <strong>Translucide</strong> et <strong>Ajuster au contenu</strong>. Clic droit sur un panneau › <em>Afficher la configuration du panneau</em>. Les composants s'ajoutent avec <em>Ajouter des composants graphiques...</em></p>
+<h3>Panneau du bas (le dock)</h3>
+<table><tbody>
+<tr><th>Position et taille</th><td>En bas, centré, <strong>Hauteur</strong> <strong>64</strong></td></tr>
+<tr><th>Largeur</th><td><strong>Ajuster au contenu</strong></td></tr>
+<tr><th>Apparence</th><td><strong>Flottant</strong>, opacité <strong>Translucide</strong>, toujours visible</td></tr>
+<tr><th>Composants (de gauche à droite)</th><td>
+<ol>
+<li><strong>Lanceur d'application</strong>, avec l'icône Kubuntu (<code>start-here-ubuntu</code>)</li>
+<li><strong>Gestionnaire de bureaux</strong> : afficher les numéros des bureaux et les icônes des fenêtres ; navigation circulaire activée</li>
+<li><strong>Gestionnaire de tâches uniquement par icônes</strong>, avec ces applications épinglées : Configuration du système, Dolphin, Konsole, navigateur web. Activer la mise en évidence des fenêtres et l'effet de survol.</li>
+<li><strong>Séparateur de marges</strong></li>
+<li><strong>Minimiser toutes les fenêtres</strong></li>
+</ol></td></tr>
+</tbody></table>
+<h3>Panneau du haut</h3>
+<table><tbody>
+<tr><th>Position et taille</th><td>En haut, <strong>Alignement</strong> <strong>Droite</strong>, <strong>Hauteur</strong> <strong>36</strong></td></tr>
+<tr><th>Largeur et apparence</th><td><strong>Ajuster au contenu</strong>, <strong>Flottant</strong>, <strong>Translucide</strong></td></tr>
+<tr><th>Composants</th><td><strong>Boite à miniatures</strong>, puis <strong>Horloge numérique</strong> avec la date affichée et sans les secondes</td></tr>
+</tbody></table>
+
+<h2 id="fond">7. Fond d'écran et écran de verrouillage</h2>
+<ol>
+<li>Clic droit sur le bureau › configuration du bureau et du fond d'écran : type <strong>Image</strong>. Choisir une image de ciel nocturne ou d'espace aux tons violets.</li>
+<li>Pour retrouver l'esprit « tableau de bord » du bureau d'origine, ajouter sur le bureau :
+<ul>
+<li>une <strong>Horloge numérique</strong> de grande taille, en haut à gauche, police <em>Ubuntu Sans Light</em>. Les heures sont en blanc <span class="sw" style="background:#FFFAFF"></span><code>#FFFAFF</code>, les minutes en mauve <span class="sw" style="background:#EFBAFF"></span><code>#EFBAFF</code> ;</li>
+<li>un <strong>Senseur de surveillance du système</strong> en bas à gauche (ou <strong>Utilisation globale du processeur</strong>), qui affiche le processeur, la mémoire et la température. Police <em>IBM Plex Mono</em>.</li>
+<li>un <strong>Lecteur multimédia</strong>, pour le titre en cours.</li>
+</ul></li>
+<li><span class="chemin">Paramètres du système › Sécurité &amp; Confidentialité › Verrouillage de l&#x27;écran</span> › <em>Configurer l'apparence…</em> : la même image ; <em>Toujours afficher l'horloge</em> décoché.</li>
+</ol>
+
+<h2 id="demarrage">8. Écran de connexion et animation de démarrage</h2>
+<ul>
+<li><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Écran de connexion (sddm)</span> : thème <strong>Brise</strong>. Dans ses réglages, choisir comme arrière-plan l'image du fond d'écran (l'original s'appelle <code>orbite.jpg</code>). La couleur de repli est <span class="sw" style="background:#160C24"></span><code>#160C24</code>. Le mot de passe administrateur est demandé.</li>
+<li>Dans ce même module, <em>Appliquer la configuration de Plasma...</em> reprend le pointeur Bibata et les polices.</li>
+<li><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Animation de démarrage</span> : <strong>Brise</strong>. L'original est une variante violette (dégradé <code>#100B23</code> → <code>#200B2F</code>, barre de progression <code>#E7A1FE</code>) que les réglages ne permettent pas de colorer (voir la section 11).</li>
+</ul>
+
+<h2 id="sons">9. Sons</h2>
+<ol>
+<li><span class="chemin">Paramètres du système › Couleurs &amp; Thèmes › Sons du système</span> : choisir <strong>Océan</strong>. Le thème d'origine, « Orbite Pulsar », est personnel.</li>
+<li><span class="chemin">Paramètres du système › Notifications</span>, partie consacrée aux applications : pour chaque application, <em>Configurer les évènements</em>, puis cocher <strong>Jouer un son</strong> pour :
+<table><tbody>
+<tr><th>KDE Connect</th><td>appel reçu, appel manqué, ping, notification du téléphone, demande d'association, partage de texte, batterie faible, erreurs</td></tr>
+<tr><th>Gestion du réseau</th><td>connexion activée ou désactivée, connexion perdue, échec de connexion, connectivité limitée, portail captif, secrets requis</td></tr>
+<tr><th>Bluetooth</th><td>demandes d'autorisation, de confirmation et de code PIN, fichier reçu, échec de connexion, association terminée</td></tr>
+<tr><th>Konsole</th><td>processus terminé, notification ou invite dans un onglet non visible</td></tr>
+<tr><th>Rappels d'agenda</th><td>alarme, avec le son <em>réveil</em> du thème</td></tr>
+<tr><th>KMail, Discover, KWin, Thunderbolt, sauvegardes, espace disque, santé des disques (SMART), plantages</th><td>les évènements d'erreur et de réussite</td></tr>
+</tbody></table></li>
+</ol>
+
+<h2 id="terminal">10. Terminal Konsole : le profil « Orbite »</h2>
+<ol>
+<li>Dans la configuration de Konsole, section <strong>Profils</strong> : créer un profil nommé <strong>Orbite</strong> et le définir par défaut. Pour y revenir plus tard : <em>Modifier le profil actuel...</em></li>
+<li><strong>Apparence</strong> : créer un modèle de couleurs <strong>Orbite</strong> (<em>Modifier le modèle de couleurs</em>) : fond <span class="sw" style="background:#0E091A"></span><code>#0E091A</code> <small>(14,9,26)</small>, texte <span class="sw" style="background:#F7F1FF"></span><code>#F7F1FF</code> <small>(247,241,255)</small>, transparence de l'arrière-plan <strong>14&nbsp;%</strong>, <strong>Flouter l'arrière-plan</strong> coché. Palette :
+<table><thead><tr><th>Couleur</th><th>Normale</th><th>Intense</th></tr></thead><tbody><tr><th>Noir</th><td><span class="sw" style="background:#000000"></span><code>#000000</code> <small>(0,0,0)</small></td><td><span class="sw" style="background:#9B8CB1"></span><code>#9B8CB1</code> <small>(155,140,177)</small></td></tr><tr><th>Rouge</th><td><span class="sw" style="background:#FF7594"></span><code>#FF7594</code> <small>(255,117,148)</small></td><td><span class="sw" style="background:#FF9DAC"></span><code>#FF9DAC</code> <small>(255,157,172)</small></td></tr><tr><th>Vert</th><td><span class="sw" style="background:#66E8C1"></span><code>#66E8C1</code> <small>(102,232,193)</small></td><td><span class="sw" style="background:#9CFFD6"></span><code>#9CFFD6</code> <small>(156,255,214)</small></td></tr><tr><th>Jaune</th><td><span class="sw" style="background:#FFCD88"></span><code>#FFCD88</code> <small>(255,205,136)</small></td><td><span class="sw" style="background:#FFE3A9"></span><code>#FFE3A9</code> <small>(255,227,169)</small></td></tr><tr><th>Bleu</th><td><span class="sw" style="background:#A1A2FF"></span><code>#A1A2FF</code> <small>(161,162,255)</small></td><td><span class="sw" style="background:#C0BDFF"></span><code>#C0BDFF</code> <small>(192,189,255)</small></td></tr><tr><th>Magenta</th><td><span class="sw" style="background:#F889E7"></span><code>#F889E7</code> <small>(248,137,231)</small></td><td><span class="sw" style="background:#FFAFEF"></span><code>#FFAFEF</code> <small>(255,175,239)</small></td></tr><tr><th>Cyan</th><td><span class="sw" style="background:#83DDFF"></span><code>#83DDFF</code> <small>(131,221,255)</small></td><td><span class="sw" style="background:#A5F3FF"></span><code>#A5F3FF</code> <small>(165,243,255)</small></td></tr><tr><th>Blanc</th><td><span class="sw" style="background:#EEEEEE"></span><code>#EEEEEE</code> <small>(238,238,238)</small></td><td><span class="sw" style="background:#FFFFFF"></span><code>#FFFFFF</code> <small>(255,255,255)</small></td></tr></tbody></table></li>
+<li>Police <strong>IBM Plex Mono 11</strong>, <strong>Espacement des lignes</strong> <strong>3</strong>, <strong>Marges</strong> <strong>14</strong>. <em>Afficher les couleurs intenses en gras</em> : décoché.</li>
+<li>Curseur : forme <strong>Barre verticale</strong>, <strong>Couleur personnalisée du curseur</strong> <span class="sw" style="background:#F792EE"></span><code>#F792EE</code>.</li>
+<li>Défilement : <strong>Historique</strong> de <strong>10&nbsp;000</strong> lignes.</li>
+</ol>
+<p>L'éditeur <strong>Kate</strong> utilise aussi un thème « Orbite ». On peut le reproduire depuis le menu <em>Configuration</em> de Kate, rubrique <em>Thèmes de couleurs</em>, en copiant un thème sombre et en reprenant les couleurs ci-dessus.</p>
+
+<h2 id="limites">11. Ce que les réglages ne permettent pas de reproduire</h2>
+<div class="note limite">
+<p>Ces éléments sont des créations personnelles. Ils n'existent dans aucun menu de KDE :</p>
+<ul>
+<li><strong>Le fond d'écran animé « Orbite »</strong> : grande horloge, salutation, capteurs, musique en cours, particules lumineuses et léger effet de parallaxe sous la souris. La section 7 en donne une approximation avec des composants graphiques.</li>
+<li><strong>Le style Plasma « Orbite »</strong> : variante de Brise avec un contraste et une saturation renforcés derrière les panneaux (saturation ×1,35). Brise s'en approche.</li>
+<li><strong>Le thème sonore « Orbite Pulsar »</strong>, à base de synthèse FM, et le son joué à la réduction des fenêtres. Depuis Plasma 6, les sons de fenêtres n'existent plus dans les réglages.</li>
+<li><strong>Les variantes violettes</strong> de l'écran de connexion et de l'animation de démarrage.</li>
+<li>Le thème « Orbite » de <em>btop</em>, le moniteur système en terminal.</li>
+</ul>
+<p>Ces éléments sont fournis dans ce dépôt et s'installent avec <code>./installer.sh</code> : voir le fichier <code>README.fr.md</code>.</p>
+</div>
+
+</body></html>

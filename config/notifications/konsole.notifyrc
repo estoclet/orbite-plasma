@@ -1,0 +1,11 @@
+[Event/ProcessFinishedHidden]
+Action=Popup|Sound
+Sound=complete
+
+[Event/ProcessNotificationHidden]
+Action=Popup|Sound
+Sound=complete
+
+[Event/PromptHidden]
+Action=Popup|Sound
+Sound=message-attention

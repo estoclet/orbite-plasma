@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "orbite",
+        "Name": "Orbite",
+        "Name[fr]": "Orbite",
+        "Description": "Animated wallpaper: clock, greeting, system sensors and now playing",
+        "Description[fr]": "Fond d'écran animé : horloge, salutation, capteurs système et musique en cours",
+        "Icon": "preferences-desktop-wallpaper",
+        "Authors": [{ "Name": "Éric" }],
+        "Version": "1.1",
+        "License": "GPL-3.0-or-later"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,7 @@
+[Event/graphicsreset]
+Action=Popup|Sound
+Sound=dialog-error-serious
+
+[Event/xwaylandcrash]
+Action=Popup|Sound
+Sound=dialog-error-serious

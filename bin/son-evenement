@@ -1,0 +1,15 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Joue le son <nom-freedesktop> du thème sonore KDE actif (repli : freedesktop).
+# Usage : son-evenement window-minimized
+nom=${1:?nom de son attendu}
+theme=$(kreadconfig6 --file kdeglobals --group Sounds --key Theme 2>/dev/null)
+for t in ${theme:+"$theme"} freedesktop ocean; do
+  for d in "${XDG_DATA_HOME:-$HOME/.local/share}/sounds" /usr/share/sounds; do
+    for ext in wav oga ogg; do
+      f="$d/$t/stereo/$nom.$ext"
+      [ -f "$f" ] && exec pw-play --media-role=Event "$f"
+    done
+  done
+done
+exit 0

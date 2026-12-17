@@ -1,0 +1,11 @@
+[Event/akonadi-resource-broken]
+Action=Popup|Sound
+Sound=dialog-error
+
+[Event/folderarchiveerror]
+Action=Popup|Sound
+Sound=file-error
+
+[Event/sent-mail-error]
+Action=Popup|Sound
+Sound=message-error

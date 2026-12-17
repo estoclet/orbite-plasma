@@ -1,0 +1,6 @@
+[Unit]
+Description=Son système « %i » (déclenché par le script KWin sons-fenetres)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/son-evenement %i

@@ -1,0 +1,3 @@
+[Event/applicationCrash]
+Action=Popup|Sound
+Sound=dialog-error

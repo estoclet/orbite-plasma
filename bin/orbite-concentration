@@ -1,0 +1,21 @@
+#!/bin/bash
+# Bascule entre le mode Orbite (fond animé, effets) et un mode Concentration épuré.
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -e
+plasma() { qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$1"; }
+effet() { qdbus6 org.kde.KWin /Effects "org.kde.kwin.Effects.$1" "$2"; }
+if [[ $(plasma 'print(desktops()[0].wallpaperPlugin)') == orbite ]]; then
+    plasma 'desktops()[0].wallpaperPlugin="org.kde.image"'
+    message="Concentration"
+    mode=unloadEffect
+    cible=true
+else
+    plasma 'desktops()[0].wallpaperPlugin="orbite"'
+    message="Orbite"
+    mode=loadEffect
+    cible=false
+fi
+for e in orbitefire magiclamp wobblywindows; do
+    if [[ $(effet isEffectLoaded "$e") == "$cible" ]]; then effet "$mode" "$e"; fi
+done
+notify-send -t 1600 -i preferences-desktop-effects "$message"

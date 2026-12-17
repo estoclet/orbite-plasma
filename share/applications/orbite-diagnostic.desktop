@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Orbite — Ma machine
+Icon=computer
+Exec=konsole --profile Orbite --hold -e fastfetch
+Categories=Utility;

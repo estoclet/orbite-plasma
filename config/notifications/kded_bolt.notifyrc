@@ -1,0 +1,7 @@
+[Event/deviceAuthError]
+Action=Popup|Sound
+Sound=dialog-error
+
+[Event/unauthorizedDeviceConnected]
+Action=Popup|Sound
+Sound=dialog-warning-auth

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Orbite — Spectre audio
+Icon=multimedia-volume-control
+Exec=konsole --profile Orbite --hide-menubar -e cava
+Categories=Utility;
