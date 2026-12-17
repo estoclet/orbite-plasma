@@ -135,12 +135,18 @@ ecrire kwinrc org.kde.kdecoration2 BorderSizeAuto false
 
 if [ "$effets" = oui ]; then
   info "Effets et animations"
-  for p in wobblywindows magiclamp maximize cube orbitefire translucency; do ecrire kwinrc Plugins "${p}Enabled" true; done
-  # Un seul effet peut animer la fermeture des fenêtres : Glide, Scale ou Squash empêcheraient le feu.
-  for p in glide scale squash; do ecrire kwinrc Plugins "${p}Enabled" false; done
+  for p in wobblywindows glide magiclamp maximize cube orbitefire translucency; do ecrire kwinrc Plugins "${p}Enabled" true; done
+  for p in scale squash; do ecrire kwinrc Plugins "${p}Enabled" false; done
   ecrire kwinrc Effect-blur BlurStrength 11
   ecrire kwinrc Effect-cube BackgroundColor 19,11,35
   ecrire kwinrc Effect-cube BorderActivate 5
+  ecrire kwinrc Effect-glide Duration 180
+  ecrire kwinrc Effect-glide InDistance 14
+  ecrire kwinrc Effect-glide InOpacity 0.28
+  ecrire kwinrc Effect-glide InRotationAngle 1
+  ecrire kwinrc Effect-glide OutDistance 12
+  ecrire kwinrc Effect-glide OutOpacity 0
+  ecrire kwinrc Effect-glide OutRotationAngle 1
   ecrire kwinrc Effect-magiclamp AnimationDuration 285
   ecrire kwinrc Effect-translucency MoveResize 90
   ecrire kwinrc Effect-wobblywindows AdvancedMode true
@@ -194,13 +200,14 @@ faire qdbus6 org.kde.KWin /KWin reconfigure >/dev/null || true
 # on le fait directement, pour que tout soit actif sans rouvrir la session.
 effets_kwin() { qdbus6 org.kde.KWin /Effects "org.kde.kwin.Effects.$1" "$2" >/dev/null 2>&1 || true; }
 if [ "$effets" = oui ]; then
+  # Glide anime l'ouverture, le feu la fermeture : le premier effet chargé se sert en premier,
+  # le feu doit donc l'être avant Glide (c'est l'ordre d'une ouverture de session).
+  # KWin décharge de façon asynchrone, d'où les pauses.
   for p in glide scale squash; do faire effets_kwin unloadEffect "$p"; done
-  # Le feu, chargé pendant que Glide l'était, doit être rechargé pour reprendre la main ;
-  # KWin décharge de façon asynchrone, d'où la pause.
   if [ "$(qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.isEffectLoaded orbitefire 2>/dev/null)" = true ]; then
     faire effets_kwin unloadEffect orbitefire; [ "$simulation" = oui ] || sleep 1
   fi
-  for p in wobblywindows magiclamp maximize cube orbitefire translucency; do faire effets_kwin loadEffect "$p"; done
+  for p in orbitefire wobblywindows magiclamp maximize cube translucency; do faire effets_kwin loadEffect "$p"; done
   # Un effet tout juste copié n'est pas toujours vu par KWin du premier coup : on réessaie.
   if [ "$simulation" = non ]; then
     for _ in 1 2 3 4 5; do
@@ -208,6 +215,7 @@ if [ "$effets" = oui ]; then
       sleep 1; effets_kwin loadEffect orbitefire
     done
   fi
+  faire effets_kwin loadEffect glide
 fi
 if [ "$sons" = oui ] && [ "$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.isScriptLoaded sons-fenetres 2>/dev/null)" != true ]; then
   id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$data/kwin/scripts/sons-fenetres/contents/code/main.js" sons-fenetres 2>/dev/null || true)

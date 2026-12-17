@@ -33,7 +33,7 @@ By Eric STOCLET — [Stoelabs](https://stoelabs.fr)
 | Launchers | `share/applications/`, `bin/orbite-concentration` | *Concentration* mode (plain wallpaper, fewer effects), system monitor, audio spectrum, system info |
 
 Window decoration settings (Breeze, centred title, large violet shadows, tiny
-borders), the effect parameters (wobbly windows, magic lamp, cube, cover
+borders), the effect parameters (wobbly windows, glide, magic lamp, cube, cover
 switch…) are applied by the installer.
 
 ## Requirements
