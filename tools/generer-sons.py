@@ -1,3 +1,9 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Eric STOCLET (Stoelabs) <https://stoelabs.fr>
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Génère le thème sonore Orbite Pulsar par synthèse FM (aucun échantillon externe).
+# Usage : python3 generer-sons.py   (crée ./OrbitePulsar ; nécessite numpy)
+# Les sons publiés ont ensuite été normalisés avec normaliser-sons.py.
 import numpy as np
 def space(data,d):
  source=np.array(data,dtype=float).reshape(-1,2)

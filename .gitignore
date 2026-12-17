@@ -1,3 +1,37 @@
+# --- Éditeurs et environnements de bureau ---
 *~
+*.swp
+*.swo
+*.kate-swp
+.directory
+.vscode/
+.idea/
+*.kdev4
+.kdev4/
+.DS_Store
+
+# --- Sauvegardes et fichiers temporaires ---
 *.bak
+*.orig
+*.rej
+*.tmp
+
+# --- Python (scripts de tools/) ---
 __pycache__/
+*.py[cod]
+.venv/
+
+# --- Sorties des outils de génération ---
+# tools/generer-sons.py écrit dans le dossier courant : les sons publiés vivent dans share/sounds/.
+/OrbitePulsar/
+/tools/OrbitePulsar/
+# Captures brutes : seules les versions JPEG de docs/captures/ sont publiées.
+/docs/captures/*.png
+
+# --- Archives de publication (KDE Store, versions GitHub) ---
+/dist/
+*.tar.gz
+*.tar.xz
+*.zip
+*.plasmoid
+*.kwinscript

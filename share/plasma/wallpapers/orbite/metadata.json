@@ -7,7 +7,8 @@
         "Description": "Animated wallpaper: clock, greeting, system sensors and now playing",
         "Description[fr]": "Fond d'écran animé : horloge, salutation, capteurs système et musique en cours",
         "Icon": "preferences-desktop-wallpaper",
-        "Authors": [{ "Name": "Éric" }],
+        "Authors": [{ "Name": "Eric STOCLET (Stoelabs)" }],
+        "Website": "https://stoelabs.fr",
         "Version": "1.1",
         "License": "GPL-3.0-or-later"
     },

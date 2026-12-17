@@ -7,7 +7,8 @@
         "Description": "Orbite lock screen background with a large clock",
         "Description[fr]": "Arrière-plan Orbite de l'écran de verrouillage, avec une grande horloge",
         "Icon": "preferences-desktop-wallpaper",
-        "Authors": [{ "Name": "Éric" }],
+        "Authors": [{ "Name": "Eric STOCLET (Stoelabs)" }],
+        "Website": "https://stoelabs.fr",
         "Version": "1.1",
         "License": "GPL-3.0-or-later"
     },

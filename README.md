@@ -6,7 +6,13 @@ A dark, violet desktop for KDE Plasma 6: an animated wallpaper with a large cloc
 live system sensors and the track now playing, lively window animations, and an
 FM‑synthesised sound theme.
 
-> **Screenshots:** to be added in `docs/captures/`.
+![Desktop](docs/captures/01-bureau.jpg)
+
+| Konsole | Kate | Lock screen |
+|---|---|---|
+| ![Konsole](docs/captures/02-konsole.jpg) | ![Kate](docs/captures/03-kate.jpg) | ![Lock screen](docs/captures/04-verrouillage.jpg) |
+
+By Eric STOCLET — [Stoelabs](https://stoelabs.fr)
 
 ## What's inside
 
@@ -15,6 +21,7 @@ FM‑synthesised sound theme.
 | Colour scheme **Orbite** | `share/color-schemes/` | Based on Breeze Dark |
 | Plasma style **Orbite** | `share/plasma/desktoptheme/` | Breeze with stronger contrast and saturation behind panels |
 | Animated wallpaper **Orbite** | `share/plasma/wallpapers/orbite/` | Clock, greeting, CPU/RAM/temperature, now playing, drifting particles, mouse parallax (paused on battery) |
+| Wallpaper image **Orbite Nebula** | `share/wallpapers/OrbiteNebuleuse/` | 4K, procedurally generated (`tools/generer-fond.py`) |
 | Lock screen background **Orbite • Lock screen** | `share/plasma/wallpapers/orbite.lock/` | Large centred clock |
 | KWin effect **Orbite Fire** | `share/kwin/effects/orbitefire/` | Windows burn when opened/closed — adapted from *Burn My Windows* |
 | Sound theme **Orbite Pulsar** | `share/sounds/OrbitePulsar/` | 79 sounds, fully synthesised (`tools/`) |
@@ -41,7 +48,8 @@ switch…) are applied by the installer.
 ## Install
 
 ```bash
-./installer.sh --image ~/Pictures/my-wallpaper.jpg   # image is optional
+./installer.sh                                       # uses the Orbite Nebula image
+./installer.sh --image ~/Pictures/my-wallpaper.jpg   # or your own image
 ```
 
 Options: `--sans-effets` (keep your KWin effects), `--sans-sons` (no sounds),
@@ -51,9 +59,8 @@ Options: `--sans-effets` (keep your KWin effects), `--sans-sons` (no sounds),
 Everything is per-user (no `sudo`). Before changing anything, the installer saves
 your current settings to `~/.local/share/orbite-plasma/sauvegarde-<date>/`.
 
-**No wallpaper image is shipped** (licensing): pick your own — a night sky or
-space picture with violet tones works best. Without an image, a violet gradient
-is shown. You can change it later: right-click the desktop › wallpaper settings.
+The image can be changed later: right-click the desktop › wallpaper settings.
+The greeting uses your account's first name; it can be changed there too.
 
 ## Uninstall
 
@@ -69,6 +76,12 @@ installed files.
 `docs/TUTORIEL.html` (in French) explains how to reproduce the look by hand,
 using only Plasma's settings. `docs/ecran-connexion-et-demarrage.md` covers the
 login screen (SDDM) and boot splash (Plymouth), which are not shipped.
+
+## Regenerating assets
+
+- `tools/generer-fond.py OUT.jpg` — the wallpaper image (numpy, Pillow)
+- `tools/generer-sons.py` then `tools/normaliser-sons.py` — the sound theme
+- `tools/captures.sh` — the screenshots, taken in an isolated, invisible Plasma session
 
 ## Credits and licences
 

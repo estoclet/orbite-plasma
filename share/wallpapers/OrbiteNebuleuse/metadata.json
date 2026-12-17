@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Id": "OrbiteNebuleuse",
+        "Name": "Orbite Nebula",
+        "Name[fr]": "Orbite Nébuleuse",
+        "Authors": [{ "Name": "Eric STOCLET (Stoelabs)" }],
+        "Website": "https://stoelabs.fr",
+        "License": "GPL-3.0-or-later"
+    }
+}

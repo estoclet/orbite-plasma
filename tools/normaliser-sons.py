@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Eric STOCLET (Stoelabs) <https://stoelabs.fr>
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Applique un même gain à tous les sons d'un dossier pour que le plus fort culmine à -1 dBFS.
 

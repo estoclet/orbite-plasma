@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Eric STOCLET (Stoelabs) <https://stoelabs.fr>
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Désinstalle Orbite : supprime les fichiers installés et remet les réglages
 # sauvegardés par installer.sh (dernière sauvegarde, ou celle passée en argument).
@@ -13,7 +14,7 @@ simulation=non; sauvegarde=""
 for a in "$@"; do
   case "$a" in
     --simulation) simulation=oui ;;
-    -h|--help) sed -n '3,6p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '4,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) sauvegarde="$a" ;;
   esac
 done

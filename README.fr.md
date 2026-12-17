@@ -6,7 +6,13 @@ Un bureau KDE Plasma 6 sombre aux accents violets : un fond d'écran animé avec
 grande horloge, les capteurs du système et la musique en cours, des animations de
 fenêtres vivantes et un thème sonore entièrement synthétisé.
 
-> **Captures d'écran :** à ajouter dans `docs/captures/`.
+![Bureau](docs/captures/01-bureau.jpg)
+
+| Konsole | Kate | Écran de verrouillage |
+|---|---|---|
+| ![Konsole](docs/captures/02-konsole.jpg) | ![Kate](docs/captures/03-kate.jpg) | ![Écran de verrouillage](docs/captures/04-verrouillage.jpg) |
+
+Par Eric STOCLET — [Stoelabs](https://stoelabs.fr)
 
 ## Contenu
 
@@ -15,6 +21,7 @@ fenêtres vivantes et un thème sonore entièrement synthétisé.
 | Jeu de couleurs **Orbite** | `share/color-schemes/` | Dérivé de Brise sombre |
 | Style Plasma **Orbite** | `share/plasma/desktoptheme/` | Brise, avec un contraste et une saturation renforcés derrière les panneaux |
 | Fond d'écran animé **Orbite** | `share/plasma/wallpapers/orbite/` | Horloge, salutation, processeur, mémoire et température, musique en cours, particules, parallaxe sous la souris (en pause sur batterie) |
+| Image de fond **Orbite Nébuleuse** | `share/wallpapers/OrbiteNebuleuse/` | 4K, générée par programme (`tools/generer-fond.py`) |
 | Écran de verrouillage **Orbite • Veille** | `share/plasma/wallpapers/orbite.lock/` | Grande horloge centrée |
 | Effet KWin **Orbite Fire** | `share/kwin/effects/orbitefire/` | Les fenêtres brûlent à l'ouverture et à la fermeture ; adapté de *Burn My Windows* |
 | Thème sonore **Orbite Pulsar** | `share/sounds/OrbitePulsar/` | 79 sons, entièrement synthétisés (`tools/`) |
@@ -40,7 +47,8 @@ fenêtres et des effets.
 ## Installation
 
 ```bash
-./installer.sh --image ~/Images/mon-fond.jpg   # l'image est facultative
+./installer.sh                                 # avec l'image Orbite Nébuleuse
+./installer.sh --image ~/Images/mon-fond.jpg   # ou avec votre image
 ```
 
 Options :
@@ -54,10 +62,8 @@ Fermez ensuite la session puis rouvrez-la.
 Tout s'installe pour l'utilisateur courant, sans `sudo`. Avant toute modification,
 vos réglages sont copiés dans `~/.local/share/orbite-plasma/sauvegarde-<date>/`.
 
-**Aucune image de fond n'est fournie**, pour des raisons de licence. Choisissez la
-vôtre : un ciel nocturne ou une image d'espace aux tons violets convient le mieux.
-Sans image, un dégradé violet s'affiche. Pour en changer plus tard : clic droit sur
-le bureau, puis configuration du fond d'écran.
+Pour changer d'image plus tard : clic droit sur le bureau, puis configuration du
+fond d'écran. La salutation reprend le prénom du compte ; il se modifie au même endroit.
 
 ## Désinstallation
 
@@ -73,6 +79,12 @@ supprime les fichiers installés.
 `docs/TUTORIEL.html` explique comment reproduire l'apparence avec les seuls réglages
 de Plasma. `docs/ecran-connexion-et-demarrage.md` traite de l'écran de connexion
 (SDDM) et de l'animation de démarrage (Plymouth), qui ne sont pas fournis.
+
+## Régénérer les ressources
+
+- `tools/generer-fond.py SORTIE.jpg` : l'image de fond (numpy, Pillow)
+- `tools/generer-sons.py` puis `tools/normaliser-sons.py` : le thème sonore
+- `tools/captures.sh` : les captures, prises dans une session Plasma isolée et invisible
 
 ## Crédits et licences
 

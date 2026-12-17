@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 Eric STOCLET (Stoelabs) <https://stoelabs.fr>
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Joue le son <nom-freedesktop> du thème sonore KDE actif (repli : freedesktop).
 # Usage : son-evenement window-minimized

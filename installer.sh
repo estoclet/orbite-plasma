@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Eric STOCLET (Stoelabs) <https://stoelabs.fr>
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Installe et applique le thème Orbite pour KDE Plasma 6 (utilisateur courant, sans sudo).
 #
 # Usage : ./installer.sh [options]
 #   --image FICHIER    image de fond du bureau et de l'écran de verrouillage
+#                      (par défaut : « Orbite Nébuleuse », fournie)
 #   --sans-effets      ne touche pas aux effets KWin (animations, cube, gélatine…)
 #   --sans-sons        n'installe ni le thème sonore ni les sons d'évènements
 #   --panneaux         rend les panneaux existants flottants, translucides et ajustés au contenu
@@ -28,7 +30,7 @@ while [ $# -gt 0 ]; do
     --sans-sons) sons=non ;;
     --panneaux) panneaux=oui ;;
     --simulation) simulation=oui ;;
-    -h|--help) sed -n '3,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '4,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Option inconnue : $1 (voir --help)" >&2; exit 2 ;;
   esac
   shift
@@ -60,7 +62,7 @@ grep -qi "Ubuntu Sans" < <(fc-list) || avertir "Police Ubuntu Sans absente (paqu
 # --- Sauvegarde des réglages actuels -----------------------------------------
 sauvegarde="$etat/sauvegarde-$(date +%Y%m%d-%H%M%S)"
 info "Sauvegarde des réglages actuels dans $sauvegarde"
-fichiers_conf=(kdeglobals kwinrc breezerc plasmarc kscreenlockerrc konsolerc kcminputrc
+fichiers_conf=(kdeglobals kwinrc breezerc plasmarc kscreenlockerrc konsolerc katerc kcminputrc
                plasma-org.kde.plasma.desktop-appletsrc plasmashellrc)
 for f in config/notifications/*.notifyrc; do fichiers_conf+=("$(basename "$f")"); done
 if [ "$simulation" = non ]; then
@@ -96,6 +98,7 @@ copier() { # source (relative au dépôt) → destination ; enregistre les fichi
 [ "$simulation" = oui ] || { mkdir -p "$etat"; : > "$manifeste"; }
 copier share/color-schemes "$data/color-schemes"
 copier share/plasma "$data/plasma"
+copier share/wallpapers "$data/wallpapers"
 copier share/konsole "$data/konsole"
 copier share/org.kde.syntax-highlighting "$data/org.kde.syntax-highlighting"
 copier share/applications "$data/applications"
@@ -174,10 +177,12 @@ fi
 
 info "Terminal et éditeur"
 ecrire konsolerc "Desktop Entry" DefaultProfile Orbite.profile
+ecrire katerc "KTextEditor Renderer" "Auto Color Theme Selection" false
+ecrire katerc "KTextEditor Renderer" "Color Theme" Orbite
 existe btop && echo "  btop : choisir le thème « Orbite » dans ses options (touche o)."
 
 info "Fond d'écran et écran de verrouillage"
-url=""; [ -n "$image" ] && url="file://$image"
+url="file://$data/wallpapers/OrbiteNebuleuse/contents/images/3840x2160.jpg"; [ -n "$image" ] && url="file://$image"
 script="desktops().forEach(function(d){d.wallpaperPlugin='orbite';d.currentConfigGroup=['Wallpaper','orbite','General'];d.writeConfig('Image','$url');});"
 faire qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$script" >/dev/null
 ecrire kscreenlockerrc Greeter WallpaperPlugin orbite.lock
@@ -194,5 +199,5 @@ faire qdbus6 org.kde.KWin /KWin reconfigure >/dev/null || true
 
 echo
 echo "✓ Orbite est installé. Fermez puis rouvrez la session Plasma pour que tout soit pris en compte."
-[ -n "$image" ] || echo "  Astuce : choisissez une image de fond (clic droit sur le bureau › configuration du fond d'écran), ou relancez avec --image."
+[ -n "$image" ] || echo "  Image de fond : « Orbite Nébuleuse ». Pour en changer : clic droit sur le bureau › configuration du fond d'écran, ou relancez avec --image."
 echo "  Pour revenir en arrière : ./desinstaller.sh"

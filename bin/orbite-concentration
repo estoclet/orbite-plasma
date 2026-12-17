@@ -1,5 +1,6 @@
 #!/bin/bash
 # Bascule entre le mode Orbite (fond animé, effets) et un mode Concentration épuré.
+# SPDX-FileCopyrightText: 2026 Eric STOCLET (Stoelabs) <https://stoelabs.fr>
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -e
 plasma() { qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$1"; }

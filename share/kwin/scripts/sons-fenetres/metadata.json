@@ -3,7 +3,8 @@
         "Id": "sons-fenetres",
         "Name": "Sons des fenêtres",
         "Description": "Joue un son du thème sonore quand une fenêtre est réduite",
-        "Authors": [{ "Name": "Éric" }],
+        "Authors": [{ "Name": "Eric STOCLET (Stoelabs)" }],
+        "Website": "https://stoelabs.fr",
         "License": "GPL-3.0-or-later",
         "Version": "1.0",
         "EnabledByDefault": false
