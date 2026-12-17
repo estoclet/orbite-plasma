@@ -23,7 +23,7 @@ By Eric STOCLET — [Stoelabs](https://stoelabs.fr)
 | Animated wallpaper **Orbite** | `share/plasma/wallpapers/orbite/` | Clock, greeting, CPU/RAM/temperature, now playing, drifting particles, mouse parallax (paused on battery) |
 | Wallpaper image **Orbite Nebula** | `share/wallpapers/OrbiteNebuleuse/` | 4K, procedurally generated (`tools/generer-fond.py`) |
 | Lock screen background **Orbite • Lock screen** | `share/plasma/wallpapers/orbite.lock/` | Large centred clock |
-| KWin effect **Orbite Fire** | `share/kwin/effects/orbitefire/` | Windows burn when opened/closed — adapted from *Burn My Windows* |
+| KWin effect **Orbite Fire** | `share/kwin/effects/orbitefire/` | Windows burn away when closed — adapted from *Burn My Windows* |
 | Sound theme **Orbite Pulsar** | `share/sounds/OrbitePulsar/` | 79 sounds, fully synthesised (`tools/`) |
 | Window minimise sound | `share/kwin/scripts/sons-fenetres/`, `bin/son-evenement`, `systemd/` | Plasma 6 no longer plays window sounds; this KWin script brings it back |
 | Event sounds | `config/notifications/` | Phone (KDE Connect), network, Bluetooth, Konsole, mail, updates, errors… |
@@ -33,7 +33,7 @@ By Eric STOCLET — [Stoelabs](https://stoelabs.fr)
 | Launchers | `share/applications/`, `bin/orbite-concentration` | *Concentration* mode (plain wallpaper, fewer effects), system monitor, audio spectrum, system info |
 
 Window decoration settings (Breeze, centred title, large violet shadows, tiny
-borders), the effect parameters (wobbly windows, glide, magic lamp, cube, cover
+borders), the effect parameters (wobbly windows, magic lamp, cube, cover
 switch…) are applied by the installer.
 
 ## Requirements

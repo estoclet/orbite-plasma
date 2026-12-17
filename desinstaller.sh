@@ -54,5 +54,8 @@ if [ -f "$etat/fichiers-installes" ]; then
 fi
 
 faire qdbus6 org.kde.KWin /KWin reconfigure >/dev/null || true
+# Décharge ce qu'Orbite a activé en direct (les autres effets reprennent leur état à la prochaine session).
+faire qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect orbitefire >/dev/null 2>&1 || true
+faire qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript sons-fenetres >/dev/null 2>&1 || true
 echo "✓ Orbite est désinstallé. Fermez puis rouvrez la session Plasma."
 echo "  Les sauvegardes restent dans $etat (à supprimer à la main si besoin)."

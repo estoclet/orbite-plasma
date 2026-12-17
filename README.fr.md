@@ -23,7 +23,7 @@ Par Eric STOCLET — [Stoelabs](https://stoelabs.fr)
 | Fond d'écran animé **Orbite** | `share/plasma/wallpapers/orbite/` | Horloge, salutation, processeur, mémoire et température, musique en cours, particules, parallaxe sous la souris (en pause sur batterie) |
 | Image de fond **Orbite Nébuleuse** | `share/wallpapers/OrbiteNebuleuse/` | 4K, générée par programme (`tools/generer-fond.py`) |
 | Écran de verrouillage **Orbite • Veille** | `share/plasma/wallpapers/orbite.lock/` | Grande horloge centrée |
-| Effet KWin **Orbite Fire** | `share/kwin/effects/orbitefire/` | Les fenêtres brûlent à l'ouverture et à la fermeture ; adapté de *Burn My Windows* |
+| Effet KWin **Orbite Fire** | `share/kwin/effects/orbitefire/` | Les fenêtres se consument en flammes à leur fermeture ; adapté de *Burn My Windows* |
 | Thème sonore **Orbite Pulsar** | `share/sounds/OrbitePulsar/` | 79 sons, entièrement synthétisés (`tools/`) |
 | Son de réduction des fenêtres | `share/kwin/scripts/sons-fenetres/`, `bin/son-evenement`, `systemd/` | Plasma 6 ne joue plus de sons de fenêtres : ce script KWin le rétablit |
 | Sons d'évènements | `config/notifications/` | Téléphone (KDE Connect), réseau, Bluetooth, Konsole, courrier, mises à jour, erreurs… |
